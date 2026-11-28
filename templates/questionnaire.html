@@ -2,158 +2,225 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Assessment Questionnaire - LegalAid</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <header>
-        <h1>LegalAid</h1>
-        <nav>
-            <a href="/">Home</a>
+    <nav class="navbar">
+        <a class="brand" href="/">
+            <div class="brand-mark">LA</div>
+            <div class="brand-text">
+                <h1>LegalAid</h1>
+                <span>Punjab Consumer Protection</span>
+            </div>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="active">Assessment</a>
             <a href="/reference">Legal Reference</a>
-        </nav>
-    </header>
+        </div>
+    </nav>
 
-    <div class="container">
-        <h2>Consumer Assessment Questionnaire</h2>
+    <main class="container container-narrow">
+        <div style="margin-bottom: 20px;">
+            <span class="section-pill">{{ category.replace('_', ' ').title() }}</span>
+            <h2 class="section-heading" style="margin-top: 8px; margin-bottom: 4px;">Consumer Case Questionnaire</h2>
+            <p style="color: #475569; font-size: 14.5px;">Answer the questions below accurately. Our inference engine will evaluate your facts against PCPA 2005.</p>
+        </div>
+
         <form action="/assess" method="POST">
             <input type="hidden" name="category" value="{{ category }}">
 
-            <div class="question">
-                <label>Your Name (for the assessment report)</label>
-                <input type="text" name="user_name" required placeholder="Enter your full name">
+            <div class="panel">
+                <div class="form-section-title">1. Consumer &amp; Jurisdiction Eligibility</div>
+
+                <div style="margin-bottom: 18px;">
+                    <label class="question-label" for="user_name">Full Name (printed on your PDF report)</label>
+                    <input class="text-input" type="text" id="user_name" name="user_name" required placeholder="e.g., Muhammad Ahmad">
+                </div>
+
+                <div class="question-row">
+                    <span class="question-label">Did the purchase or transaction take place within Punjab?</span>
+                    <div class="toggle-group">
+                        <input type="radio" id="in_punjab_yes" name="in_punjab" value="yes" checked>
+                        <label for="in_punjab_yes">Yes</label>
+                        <input type="radio" id="in_punjab_no" name="in_punjab" value="no">
+                        <label for="in_punjab_no">No</label>
+                    </div>
+                </div>
+
+                <div class="question-row">
+                    <span class="question-label">Was the product or service bought for personal use (not commercial resale)?</span>
+                    <div class="toggle-group">
+                        <input type="radio" id="personal_use_yes" name="personal_use" value="yes" checked>
+                        <label for="personal_use_yes">Yes</label>
+                        <input type="radio" id="personal_use_no" name="personal_use" value="no">
+                        <label for="personal_use_no">No</label>
+                    </div>
+                </div>
             </div>
 
-            <div class="question">
-                <label>Did the purchase or transaction take place in Punjab?</label>
-                <select name="in_punjab" id="in_punjab">
-                    <option value="yes">Yes</option>
-                    <option value="no">No</option>
-                </select>
-            </div>
-
-            <div class="question">
-                <label>Did you buy the product or service for personal use (not commercial resale)?</label>
-                <select name="personal_use" id="personal_use">
-                    <option value="yes">Yes</option>
-                    <option value="no">No</option>
-                </select>
+            <div id="eligibility_alert" class="alert-warning hidden">
+                <strong>Eligibility Notice:</strong> Based on your selection above, this dispute may fall outside the jurisdiction of the Punjab Consumer Protection Act, 2005. You can still submit the form to view the official statutory explanation and generate a report.
             </div>
 
             <div id="details_section">
-                {% if category == 'defective_products' %}
-                    <div class="question">
-                        <label>Is the product broken, damaged, or poorly constructed out of the box?</label>
-                        <select name="product_faulty_construction">
-                            <option value="no">No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </div>
-                    <div class="question">
-                        <label>Does the product have a design flaw that makes it unsafe or unusable?</label>
-                        <select name="product_design_defect">
-                            <option value="no">No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </div>
-                    <div class="question">
-                        <label>Did the product lack necessary safety warnings or usage instructions?</label>
-                        <select name="missing_safety_warning">
-                            <option value="no">No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </div>
-                    <div class="question">
-                        <label>Did the product fail to match a written or spoken warranty?</label>
-                        <select name="breach_express_warranty">
-                            <option value="no">No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </div>
-                    <div class="question">
-                        <label>Did the damage happen because the product was misused or altered?</label>
-                        <select name="consumer_misuse">
-                            <option value="no">No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </div>
+                <div class="panel">
+                    <div class="form-section-title">2. Incident Details</div>
 
-                {% elif category == 'faulty_services' %}
-                    <div class="question">
-                        <label>Was the service provided negligently or below the promised standard?</label>
-                        <select name="service_poor_quality">
-                            <option value="no">No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </div>
-                    <div class="question">
-                        <label>Did the service provider hide charges, terms, or qualifications upfront?</label>
-                        <select name="service_terms_hidden">
-                            <option value="no">No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </div>
+                    {% if category == 'defective_products' %}
+                        <div class="question-row">
+                            <span class="question-label">Is the product broken, damaged, or poorly constructed out of the box?</span>
+                            <div class="toggle-group">
+                                <input type="radio" id="fc_yes" name="product_faulty_construction" value="yes">
+                                <label for="fc_yes">Yes</label>
+                                <input type="radio" id="fc_no" name="product_faulty_construction" value="no" checked>
+                                <label for="fc_no">No</label>
+                            </div>
+                        </div>
+                        <div class="question-row">
+                            <span class="question-label">Does the product have a design flaw that makes it unsafe or unusable?</span>
+                            <div class="toggle-group">
+                                <input type="radio" id="dd_yes" name="product_design_defect" value="yes">
+                                <label for="dd_yes">Yes</label>
+                                <input type="radio" id="dd_no" name="product_design_defect" value="no" checked>
+                                <label for="dd_no">No</label>
+                            </div>
+                        </div>
+                        <div class="question-row">
+                            <span class="question-label">Did the product lack necessary safety warnings or usage instructions?</span>
+                            <div class="toggle-group">
+                                <input type="radio" id="sw_yes" name="missing_safety_warning" value="yes">
+                                <label for="sw_yes">Yes</label>
+                                <input type="radio" id="sw_no" name="missing_safety_warning" value="no" checked>
+                                <label for="sw_no">No</label>
+                            </div>
+                        </div>
+                        <div class="question-row">
+                            <span class="question-label">Did the product fail to match a written or spoken warranty?</span>
+                            <div class="toggle-group">
+                                <input type="radio" id="ew_yes" name="breach_express_warranty" value="yes">
+                                <label for="ew_yes">Yes</label>
+                                <input type="radio" id="ew_no" name="breach_express_warranty" value="no" checked>
+                                <label for="ew_no">No</label>
+                            </div>
+                        </div>
+                        <div class="question-row">
+                            <span class="question-label">Did the damage happen because the product was misused or altered?</span>
+                            <div class="toggle-group">
+                                <input type="radio" id="cm_yes" name="consumer_misuse" value="yes">
+                                <label for="cm_yes">Yes</label>
+                                <input type="radio" id="cm_no" name="consumer_misuse" value="no" checked>
+                                <label for="cm_no">No</label>
+                            </div>
+                        </div>
 
-                {% elif category == 'misleading_ads' %}
-                    <div class="question">
-                        <label>Did the seller or ad make false or misleading claims about quality, origin, or price?</label>
-                        <select name="false_representation">
-                            <option value="no">No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </div>
-                    <div class="question">
-                        <label>Was a special discount advertised without reasonable stock available (bait advertising)?</label>
-                        <select name="bait_advertising">
-                            <option value="no">No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </div>
+                    {% elif category == 'faulty_services' %}
+                        <div class="question-row">
+                            <span class="question-label">Was the service provided negligently or below the promised standard?</span>
+                            <div class="toggle-group">
+                                <input type="radio" id="sq_yes" name="service_poor_quality" value="yes">
+                                <label for="sq_yes">Yes</label>
+                                <input type="radio" id="sq_no" name="service_poor_quality" value="no" checked>
+                                <label for="sq_no">No</label>
+                            </div>
+                        </div>
+                        <div class="question-row">
+                            <span class="question-label">Did the service provider hide charges, terms, or qualifications upfront?</span>
+                            <div class="toggle-group">
+                                <input type="radio" id="st_yes" name="service_terms_hidden" value="yes">
+                                <label for="st_yes">Yes</label>
+                                <input type="radio" id="st_no" name="service_terms_hidden" value="no" checked>
+                                <label for="st_no">No</label>
+                            </div>
+                        </div>
 
-                {% elif category == 'other_obligations' %}
-                    <div class="question">
-                        <label>Did the seller fail to display the product price clearly?</label>
-                        <select name="price_not_displayed">
-                            <option value="no">No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </div>
-                    <div class="question">
-                        <label>Did the seller refuse to issue a proper purchase receipt?</label>
-                        <select name="receipt_refused">
-                            <option value="no">No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </div>
-                    <div class="question">
-                        <label>Did the seller hide the return, exchange, or refund policy before purchase?</label>
-                        <select name="return_policy_hidden">
-                            <option value="no">No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                    </div>
-                {% endif %}
+                    {% elif category == 'misleading_ads' %}
+                        <div class="question-row">
+                            <span class="question-label">Did the seller or ad make false or misleading claims about quality, origin, or price?</span>
+                            <div class="toggle-group">
+                                <input type="radio" id="fr_yes" name="false_representation" value="yes">
+                                <label for="fr_yes">Yes</label>
+                                <input type="radio" id="fr_no" name="false_representation" value="no" checked>
+                                <label for="fr_no">No</label>
+                            </div>
+                        </div>
+                        <div class="question-row">
+                            <span class="question-label">Was a special discount advertised without reasonable stock available (bait advertising)?</span>
+                            <div class="toggle-group">
+                                <input type="radio" id="ba_yes" name="bait_advertising" value="yes">
+                                <label for="ba_yes">Yes</label>
+                                <input type="radio" id="ba_no" name="bait_advertising" value="no" checked>
+                                <label for="ba_no">No</label>
+                            </div>
+                        </div>
 
-                <div class="question">
-                    <label>Have you already sent a formal 15-day written notice to the seller or manufacturer?</label>
-                    <select name="notice_sent">
-                        <option value="no">No</option>
-                        <option value="yes">Yes</option>
-                    </select>
+                    {% elif category == 'other_obligations' %}
+                        <div class="question-row">
+                            <span class="question-label">Did the seller fail to display the product price clearly?</span>
+                            <div class="toggle-group">
+                                <input type="radio" id="pd_yes" name="price_not_displayed" value="yes">
+                                <label for="pd_yes">Yes</label>
+                                <input type="radio" id="pd_no" name="price_not_displayed" value="no" checked>
+                                <label for="pd_no">No</label>
+                            </div>
+                        </div>
+                        <div class="question-row">
+                            <span class="question-label">Did the seller refuse to issue a proper purchase receipt?</span>
+                            <div class="toggle-group">
+                                <input type="radio" id="rr_yes" name="receipt_refused" value="yes">
+                                <label for="rr_yes">Yes</label>
+                                <input type="radio" id="rr_no" name="receipt_refused" value="no" checked>
+                                <label for="rr_no">No</label>
+                            </div>
+                        </div>
+                        <div class="question-row">
+                            <span class="question-label">Did the seller hide the return, exchange, or refund policy before purchase?</span>
+                            <div class="toggle-group">
+                                <input type="radio" id="rp_yes" name="return_policy_hidden" value="yes">
+                                <label for="rp_yes">Yes</label>
+                                <input type="radio" id="rp_no" name="return_policy_hidden" value="no" checked>
+                                <label for="rp_no">No</label>
+                            </div>
+                        </div>
+                    {% endif %}
                 </div>
 
-                <div class="question">
-                    <label>Did this issue happen or get discovered within the last 30 days?</label>
-                    <select name="within_30_days">
-                        <option value="yes">Yes</option>
-                        <option value="no">No</option>
-                    </select>
+                <div class="panel">
+                    <div class="form-section-title">3. Procedure &amp; Statutory Deadlines</div>
+
+                    <div class="question-row">
+                        <span class="question-label">Have you already sent a formal 15-day written notice to the seller or manufacturer?</span>
+                        <div class="toggle-group">
+                            <input type="radio" id="ns_yes" name="notice_sent" value="yes">
+                            <label for="ns_yes">Yes</label>
+                            <input type="radio" id="ns_no" name="notice_sent" value="no" checked>
+                            <label for="ns_no">No</label>
+                        </div>
+                    </div>
+
+                    <div class="question-row">
+                        <span class="question-label">Did this issue happen or get discovered within the last 30 days?</span>
+                        <div class="toggle-group">
+                            <input type="radio" id="w30_yes" name="within_30_days" value="yes" checked>
+                            <label for="w30_yes">Yes</label>
+                            <input type="radio" id="w30_no" name="within_30_days" value="no">
+                            <label for="w30_no">No</label>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <button type="submit" class="btn">Run Assessment</button>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <button type="submit" class="btn">Run Legal Assessment &rarr;</button>
+                <a href="/" class="btn btn-secondary">Cancel</a>
+            </div>
         </form>
-    </div>
+    </main>
+
+    <footer class="footer">
+        LegalAid Expert System &bull; Based on the Punjab Consumer Protection Act, 2005
+    </footer>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>

@@ -2,45 +2,86 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Legal Reference - LegalAid</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <header>
-        <h1>LegalAid</h1>
-        <nav>
-            <a href="/">Home</a>
-            <a href="/reference">Legal Reference</a>
-        </nav>
-    </header>
+    <nav class="navbar">
+        <a class="brand" href="/">
+            <div class="brand-mark">LA</div>
+            <div class="brand-text">
+                <h1>LegalAid</h1>
+                <span>Punjab Consumer Protection</span>
+            </div>
+        </a>
+        <div class="nav-links">
+            <a href="/">Assessment</a>
+            <a href="/reference" class="active">Legal Reference</a>
+        </div>
+    </nav>
 
-    <div class="container">
-        <h2>Punjab Consumer Protection Act, 2005 - Quick Reference</h2>
+    <main class="container container-narrow">
+        <h2 class="section-heading">Punjab Consumer Protection Act, 2005 - Reference Guide</h2>
+        <p style="color: #475569; font-size: 14.5px; margin-bottom: 20px;">Search plain-language summaries of the statutory provisions encoded in LegalAid's knowledge base.</p>
 
-        <div class="rule-box">
-            <h4>Defective Products (Sections 4 - 8)</h4>
-            <p>Covers products that are poorly constructed, have unsafe designs, lack necessary safety warnings, or fail to match an express warranty.</p>
+        <div class="search-box">
+            <input class="text-input" type="text" id="reference_search" placeholder="Search by keyword (e.g., warranty, receipt, 30 days, Section 28)...">
         </div>
 
-        <div class="rule-box">
-            <h4>Faulty Services (Sections 13 - 16)</h4>
-            <p>Holds service providers liable for negligent or sub-standard work and requires upfront disclosure of qualifications and terms.</p>
+        <div class="rule-card ref-card">
+            <div class="rule-card-header">
+                <h4>Eligibility &amp; Territorial Jurisdiction</h4>
+                <span class="section-pill">Sections 2(c) &amp; 27</span>
+            </div>
+            <p>Protects individuals who purchase goods or services for personal use within Punjab. Items purchased strictly for commercial resale are generally excluded from Consumer Court jurisdiction.</p>
         </div>
 
-        <div class="rule-box">
-            <h4>Seller Obligations (Sections 18 - 20)</h4>
-            <p>Requires businesses to clearly display prices, issue proper receipts, and disclose return or refund policies before purchase.</p>
+        <div class="rule-card ref-card">
+            <div class="rule-card-header">
+                <h4>Defective Products &amp; Warranties</h4>
+                <span class="section-pill">Sections 4 - 8</span>
+            </div>
+            <p>Holds manufacturers and sellers liable for products with faulty construction, unsafe designs, missing hazard warnings, or failures to honor express warranties, provided the consumer did not misuse the product.</p>
         </div>
 
-        <div class="rule-box">
-            <h4>Misleading Advertisements (Sections 21 - 22)</h4>
-            <p>Prohibits false or deceptive claims about goods or services, as well as bait advertising without reasonable stock.</p>
+        <div class="rule-card ref-card">
+            <div class="rule-card-header">
+                <h4>Faulty or Deficient Services</h4>
+                <span class="section-pill">Sections 13 - 16</span>
+            </div>
+            <p>Covers negligent service delivery or failure to meet promised standards, and obligates service providers to disclose qualifications, charges, and service terms beforehand.</p>
         </div>
 
-        <div class="rule-box">
-            <h4>Filing Procedure & Deadlines (Section 28)</h4>
-            <p>Requires sending a formal 15-day written notice to the seller or manufacturer before filing a claim in the District Consumer Court, generally within 30 days of the issue arising.</p>
+        <div class="rule-card ref-card">
+            <div class="rule-card-header">
+                <h4>Seller Obligations (Prices, Receipts &amp; Returns)</h4>
+                <span class="section-pill">Sections 18 - 20</span>
+            </div>
+            <p>Requires sellers to display product prices clearly (Sec. 18), issue a proper itemized receipt (Sec. 19), and disclose return, exchange, or refund policies before completing a sale (Sec. 20).</p>
         </div>
-    </div>
+
+        <div class="rule-card ref-card">
+            <div class="rule-card-header">
+                <h4>Misleading &amp; Bait Advertising</h4>
+                <span class="section-pill">Sections 21 - 22</span>
+            </div>
+            <p>Prohibits false or deceptive claims regarding quality, grade, origin, or pricing, as well as advertising special discounts without reasonable stock available.</p>
+        </div>
+
+        <div class="rule-card ref-card">
+            <div class="rule-card-header">
+                <h4>Pre-Filing Notice &amp; Limitation Period</h4>
+                <span class="section-pill">Section 28</span>
+            </div>
+            <p>Before filing a claim in the District Consumer Court, the consumer must send a formal written notice giving the seller or manufacturer 15 days to resolve the dispute. Claims must generally be filed within 30 days of the issue arising.</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        LegalAid Expert System &bull; Based on the Punjab Consumer Protection Act, 2005
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

@@ -2,58 +2,112 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Assessment Result - LegalAid</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Report - LegalAid</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <header>
-        <h1>LegalAid</h1>
-        <nav>
-            <a href="/">Home</a>
+    <nav class="navbar">
+        <a class="brand" href="/">
+            <div class="brand-mark">LA</div>
+            <div class="brand-text">
+                <h1>LegalAid</h1>
+                <span>Punjab Consumer Protection</span>
+            </div>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="active">Assessment</a>
             <a href="/reference">Legal Reference</a>
-        </nav>
-    </header>
+        </div>
+    </nav>
 
-    <div class="container">
-        <h2>Assessment Report for {{ user_name }}</h2>
+    <main class="container">
+        <div class="result-header">
+            <div>
+                {% if result.triggered_rules %}
+                    <span class="status-badge">{{ result.triggered_rules|length }} Legal Provision(s) Identified</span>
+                {% else %}
+                    <span class="status-badge status-badge-warn">No Statutory Violations Matched</span>
+                {% endif %}
+                <h2 style="font-size: 24px;">Assessment Report for {{ user_name }}</h2>
+                {% if case_id %}
+                    <p style="font-size: 13.5px; color: #475569;">Case Reference #{{ case_id }} &bull; Saved to Database</p>
+                {% endif %}
+            </div>
 
-        {% if result.triggered_rules %}
-            <h3>Identified Legal Provisions & Guidance</h3>
-            {% for rule in result.triggered_rules %}
-                <div class="rule-box">
-                    <h4>{{ rule.conclusion }} ({{ rule.section }})</h4>
-                    <p><strong>Explanation:</strong> {{ rule.explanation }}</p>
-                    <p><strong>Recommended Next Step:</strong> {{ rule.next_step }}</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                {% if case_id %}
+                    <a class="btn" href="/download_report/{{ case_id }}">Download PDF Report</a>
+                {% endif %}
+                <a class="btn btn-secondary" href="/">New Assessment</a>
+            </div>
+        </div>
+
+        <div class="result-grid">
+            <div>
+                <h3 class="section-heading">Legal Findings &amp; Recommended Action</h3>
+
+                {% if result.triggered_rules %}
+                    {% for rule in result.triggered_rules %}
+                        <div class="rule-card">
+                            <div class="rule-card-header">
+                                <h4>{{ rule.conclusion }}</h4>
+                                <span class="section-pill">{{ rule.section }}</span>
+                            </div>
+                            <p>{{ rule.explanation }}</p>
+                            <div class="next-step-box">
+                                <strong>Recommended Next Step:</strong> {{ rule.next_step }}
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="panel">
+                        <p>No specific violations under the Punjab Consumer Protection Act, 2005 were triggered based on your answers. Review your inputs or explore the Legal Reference section for more details.</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div>
+                <div class="panel">
+                    <div class="form-section-title">Evidence Checklist</div>
+                    {% if result.evidence_checklist %}
+                        <p style="font-size: 13px; color: #475569; margin-bottom: 10px;">Tick off the documents you already have ready:</p>
+                        <ul class="checklist">
+                            {% for item in result.evidence_checklist %}
+                                <li>
+                                    <input type="checkbox">
+                                    <span>{{ item }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p style="font-size: 14px; color: #475569;">No specific documentary evidence is required for this assessment outcome.</p>
+                    {% endif %}
                 </div>
-            {% endfor %}
-        {% else %}
-            <p>No specific violations were triggered based on your answers. Please review your selections or consult the Legal Reference section.</p>
-        {% endif %}
 
-        {% if result.evidence_checklist %}
-            <h3>Evidence Checklist</h3>
-            <ul>
-                {% for item in result.evidence_checklist %}
-                    <li>{{ item }}</li>
-                {% endfor %}
-            </ul>
-        {% endif %}
+                <div class="panel">
+                    <div class="form-section-title">Explanation Facility (Rule Trace)</div>
+                    {% if result.explanation_trace %}
+                        {% for trace in result.explanation_trace %}
+                            <div class="trace-item">
+                                <strong>{{ trace.rule_id }}</strong> &bull; {{ trace.section }}
+                                <div class="trace-tags">
+                                    {% for key, val in trace.matched_conditions.items() %}
+                                        <span class="trace-tag">{{ key }}={{ val }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p style="font-size: 14px; color: #475569;">No rules fired during forward chaining.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </main>
 
-        {% if result.explanation_trace %}
-            <h3>System Reasoning (Explanation Facility)</h3>
-            <ul>
-                {% for trace in result.explanation_trace %}
-                    <li><strong>{{ trace.rule_id }}</strong> ({{ trace.section }}) fired because: {{ trace.matched_conditions }}</li>
-                {% endfor %}
-            </ul>
-        {% endif %}
-
-        <p style="margin-top: 25px;">
-            {% if case_id %}
-                <a class="btn" href="/download_report/{{ case_id }}">Download PDF Report</a>
-            {% endif %}
-            <a class="btn" href="/" style="background-color: #555;">Start New Assessment</a>
-        </p>
-    </div>
+    <footer class="footer">
+        LegalAid Expert System &bull; Based on the Punjab Consumer Protection Act, 2005
+    </footer>
 </body>
 </html>
