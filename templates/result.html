@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assessment Result - LegalAid</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>LegalAid</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/reference">Legal Reference</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Assessment Report for {{ user_name }}</h2>
+
+        {% if result.triggered_rules %}
+            <h3>Identified Legal Provisions & Guidance</h3>
+            {% for rule in result.triggered_rules %}
+                <div class="rule-box">
+                    <h4>{{ rule.conclusion }} ({{ rule.section }})</h4>
+                    <p><strong>Explanation:</strong> {{ rule.explanation }}</p>
+                    <p><strong>Recommended Next Step:</strong> {{ rule.next_step }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No specific violations were triggered based on your answers. Please review your selections or consult the Legal Reference section.</p>
+        {% endif %}
+
+        {% if result.evidence_checklist %}
+            <h3>Evidence Checklist</h3>
+            <ul>
+                {% for item in result.evidence_checklist %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if result.explanation_trace %}
+            <h3>System Reasoning (Explanation Facility)</h3>
+            <ul>
+                {% for trace in result.explanation_trace %}
+                    <li><strong>{{ trace.rule_id }}</strong> ({{ trace.section }}) fired because: {{ trace.matched_conditions }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <p style="margin-top: 25px;">
+            {% if case_id %}
+                <a class="btn" href="/download_report/{{ case_id }}">Download PDF Report</a>
+            {% endif %}
+            <a class="btn" href="/" style="background-color: #555;">Start New Assessment</a>
+        </p>
+    </div>
+</body>
+</html>

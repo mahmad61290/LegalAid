@@ -1,0 +1,274 @@
+[
+  {
+    "rule_id": "R-ELIG-01",
+    "category": "eligibility",
+    "priority": 1,
+    "section": "Section 2(c) & Section 27, PCPA 2005",
+    "conditions": {
+      "in_punjab": "no"
+    },
+    "conclusion": "Outside Punjab Consumer Court Jurisdiction.",
+    "explanation": "The Punjab Consumer Protection Act, 2005 only applies to transactions or disputes occurring within Punjab.",
+    "evidence": [],
+    "next_step": "Consult the consumer protection laws applicable to the province or territory where the purchase took place."
+  },
+  {
+    "rule_id": "R-ELIG-02",
+    "category": "eligibility",
+    "priority": 1,
+    "section": "Section 2(c), PCPA 2005",
+    "conditions": {
+      "personal_use": "no"
+    },
+    "conclusion": "Not Eligible as a Consumer.",
+    "explanation": "Items or services bought strictly for commercial resale or business inventory are excluded from Consumer Court protection.",
+    "evidence": [],
+    "next_step": "Seek resolution through civil or commercial legal remedies instead of the Consumer Court."
+  },
+  {
+    "rule_id": "R-DEF-01",
+    "category": "defective_products",
+    "priority": 2,
+    "section": "Section 4 & Section 5, PCPA 2005",
+    "conditions": {
+      "in_punjab": "yes",
+      "personal_use": "yes",
+      "product_faulty_construction": "yes",
+      "consumer_misuse": "no"
+    },
+    "conclusion": "Defective Product in Construction or Composition.",
+    "explanation": "A manufacturer or seller is liable when a product is broken, damaged, or fails to meet its basic performance standards.",
+    "evidence": [
+      "Original purchase receipt or invoice",
+      "Clear photos or videos of the defect",
+      "Original packaging and serial number"
+    ],
+    "next_step": "Demand a repair, replacement, or full refund from the seller or manufacturer."
+  },
+  {
+    "rule_id": "R-DEF-02",
+    "category": "defective_products",
+    "priority": 2,
+    "section": "Section 6, PCPA 2005",
+    "conditions": {
+      "in_punjab": "yes",
+      "personal_use": "yes",
+      "product_design_defect": "yes",
+      "consumer_misuse": "no"
+    },
+    "conclusion": "Defective Product in Design.",
+    "explanation": "A product is defective in design if an unsafe or flawed design caused it to malfunction during normal use.",
+    "evidence": [
+      "Purchase receipt",
+      "Inspection note from a technician or repair shop",
+      "Photos showing the design flaw"
+    ],
+    "next_step": "Document the flaw and issue a formal written notice to the manufacturer or seller."
+  },
+  {
+    "rule_id": "R-DEF-03",
+    "category": "defective_products",
+    "priority": 2,
+    "section": "Section 7, PCPA 2005",
+    "conditions": {
+      "in_punjab": "yes",
+      "personal_use": "yes",
+      "missing_safety_warning": "yes",
+      "consumer_misuse": "no"
+    },
+    "conclusion": "Defective Due to Inadequate Safety Warning.",
+    "explanation": "Manufacturers must provide clear warnings about potential hazards and proper usage instructions.",
+    "evidence": [
+      "Photos of the product box, labels, and user manual",
+      "Purchase receipt"
+    ],
+    "next_step": "Keep the original packaging and manuals as proof of missing warnings."
+  },
+  {
+    "rule_id": "R-DEF-04",
+    "category": "defective_products",
+    "priority": 2,
+    "section": "Section 8, PCPA 2005",
+    "conditions": {
+      "in_punjab": "yes",
+      "personal_use": "yes",
+      "breach_express_warranty": "yes",
+      "consumer_misuse": "no"
+    },
+    "conclusion": "Breach of Express Warranty.",
+    "explanation": "A product is legally defective if it fails to match a written or spoken warranty or guarantee made at the time of sale.",
+    "evidence": [
+      "Signed warranty card or guarantee slip",
+      "Purchase receipt",
+      "Screenshots of written warranty claims (if bought online)"
+    ],
+    "next_step": "Present the warranty card and issue a formal written claim for replacement or refund."
+  },
+  {
+    "rule_id": "R-SRV-01",
+    "category": "faulty_services",
+    "priority": 2,
+    "section": "Section 13 & Section 14, PCPA 2005",
+    "conditions": {
+      "in_punjab": "yes",
+      "personal_use": "yes",
+      "service_poor_quality": "yes"
+    },
+    "conclusion": "Liability for Faulty or Deficient Service.",
+    "explanation": "A service provider is liable for damage or loss caused by providing a service negligently or below the promised standard.",
+    "evidence": [
+      "Service bill, invoice, or booking confirmation",
+      "Photos or videos of the poor work or resulting damage",
+      "Chat logs, emails, or SMS messages with the service provider"
+    ],
+    "next_step": "Request the provider in writing to redo the service properly or refund your payment."
+  },
+  {
+    "rule_id": "R-SRV-02",
+    "category": "faulty_services",
+    "priority": 2,
+    "section": "Section 16, PCPA 2005",
+    "conditions": {
+      "in_punjab": "yes",
+      "personal_use": "yes",
+      "service_terms_hidden": "yes"
+    },
+    "conclusion": "Failure to Disclose Service Terms and Qualifications.",
+    "explanation": "Service providers must clearly disclose their qualifications, service charges, and terms before providing the service.",
+    "evidence": [
+      "Final bill showing unexpected or hidden charges",
+      "Original quotation or advertisement",
+      "Witness details or written messages"
+    ],
+    "next_step": "Dispute the undisclosed charges in writing and keep copies of the original quote."
+  },
+  {
+    "rule_id": "R-ADV-01",
+    "category": "misleading_ads",
+    "priority": 2,
+    "section": "Section 21, PCPA 2005",
+    "conditions": {
+      "in_punjab": "yes",
+      "personal_use": "yes",
+      "false_representation": "yes"
+    },
+    "conclusion": "False, Deceptive, or Misleading Representation.",
+    "explanation": "Sellers and advertisers are prohibited from making false claims about the quality, grade, origin, or price of a product or service.",
+    "evidence": [
+      "Screenshots, flyers, or photos of the advertisement",
+      "Purchase receipt",
+      "Photos comparing the advertised item to what you received"
+    ],
+    "next_step": "Save the advertisement as proof and report the false claim or demand a full refund."
+  },
+  {
+    "rule_id": "R-ADV-02",
+    "category": "misleading_ads",
+    "priority": 2,
+    "section": "Section 22, PCPA 2005",
+    "conditions": {
+      "in_punjab": "yes",
+      "personal_use": "yes",
+      "bait_advertising": "yes"
+    },
+    "conclusion": "Prohibition on Bait Advertising.",
+    "explanation": "Businesses cannot advertise goods or services at a special discounted price if they do not intend to supply them in reasonable quantities.",
+    "evidence": [
+      "Screenshot or copy of the promotional offer",
+      "Date and time of your visit or online order attempt",
+      "Chat logs or refusal messages from the seller"
+    ],
+    "next_step": "File a complaint with the District Consumer Protection Authority with proof of the promotion."
+  },
+  {
+    "rule_id": "R-OBL-01",
+    "category": "other_obligations",
+    "priority": 2,
+    "section": "Section 18, PCPA 2005",
+    "conditions": {
+      "in_punjab": "yes",
+      "personal_use": "yes",
+      "price_not_displayed": "yes"
+    },
+    "conclusion": "Violation of Mandatory Price Display.",
+    "explanation": "Every manufacturer or seller must clearly display the price of products at the place of business or on the packaging.",
+    "evidence": [
+      "Photos of the shop display or product packaging without a price tag",
+      "Receipt showing the charged price"
+    ],
+    "next_step": "Report the non-display of prices to the District Consumer Protection Authority."
+  },
+  {
+    "rule_id": "R-OBL-02",
+    "category": "other_obligations",
+    "priority": 2,
+    "section": "Section 19, PCPA 2005",
+    "conditions": {
+      "in_punjab": "yes",
+      "personal_use": "yes",
+      "receipt_refused": "yes"
+    },
+    "conclusion": "Violation of Duty to Issue Receipt.",
+    "explanation": "Every seller is legally required to issue a receipt showing the date, item description, quantity, price, and business name/address.",
+    "evidence": [
+      "Proof of payment (bank transfer, JazzCash/EasyPaisa, or card slip)",
+      "Witness details if paid in cash"
+    ],
+    "next_step": "Report the refusal to issue a receipt to the District Consumer Protection Authority."
+  },
+  {
+    "rule_id": "R-OBL-03",
+    "category": "other_obligations",
+    "priority": 2,
+    "section": "Section 20, PCPA 2005",
+    "conditions": {
+      "in_punjab": "yes",
+      "personal_use": "yes",
+      "return_policy_hidden": "yes"
+    },
+    "conclusion": "Failure to Disclose Return and Refund Policy.",
+    "explanation": "Sellers must clearly disclose their return, exchange, and refund policies before the transaction is completed.",
+    "evidence": [
+      "Purchase receipt (showing no return policy printed)",
+      "Photos of the shop counter showing no policy sign",
+      "Screenshots of the website checkout page (if bought online)"
+    ],
+    "next_step": "Assert your right to a return or refund since no restrictive policy was disclosed before purchase."
+  },
+  {
+    "rule_id": "R-PROC-01",
+    "category": "procedure",
+    "priority": 3,
+    "section": "Section 28, PCPA 2005",
+    "conditions": {
+      "in_punjab": "yes",
+      "personal_use": "yes",
+      "notice_sent": "no",
+      "within_30_days": "yes"
+    },
+    "conclusion": "Mandatory 15-Day Written Notice Required.",
+    "explanation": "Before filing a claim in the Consumer Court, you must send a formal written notice to the seller or manufacturer giving them 15 days to resolve the issue.",
+    "evidence": [
+      "Copy of the written notice",
+      "Registered post or courier tracking receipt"
+    ],
+    "next_step": "Send a written notice via registered post or courier and wait 15 days before filing in the District Consumer Court."
+  },
+  {
+    "rule_id": "R-PROC-02",
+    "category": "procedure",
+    "priority": 3,
+    "section": "Section 28(4), PCPA 2005",
+    "conditions": {
+      "in_punjab": "yes",
+      "personal_use": "yes",
+      "within_30_days": "no"
+    },
+    "conclusion": "Claim May Be Time-Barred (Over 30 Days).",
+    "explanation": "A consumer claim must generally be filed within 30 days of the cause of action arising, unless the Consumer Court grants an extension for sufficient cause.",
+    "evidence": [
+      "Proof explaining the reason for the delay (e.g., medical records or ongoing repair attempts by the seller)"
+    ],
+    "next_step": "Consult the District Consumer Court about applying for condonation of delay with a valid reason."
+  }
+]

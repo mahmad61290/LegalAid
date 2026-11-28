@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LegalAid - Punjab Consumer Rights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>LegalAid</h1>
+        <p>Consumer Rights Assessment & Legal Guidance (Punjab, Pakistan)</p>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/reference">Legal Reference</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="disclaimer">
+            <strong>Disclaimer:</strong> LegalAid provides preliminary legal guidance based on the Punjab Consumer Protection Act, 2005. It does not replace a licensed lawyer or make official legal decisions.
+        </div>
+
+        <h2>Select Your Consumer Problem</h2>
+        <div class="grid">
+            <a class="card" href="/questionnaire?category=defective_products">
+                <h3>1. Defective Products</h3>
+                <p>Broken, damaged, unsafe, or faulty goods and warranty issues.</p>
+            </a>
+            <a class="card" href="/questionnaire?category=faulty_services">
+                <h3>2. Faulty Services</h3>
+                <p>Poor service quality, negligent work, or hidden service terms.</p>
+            </a>
+            <a class="card" href="/questionnaire?category=misleading_ads">
+                <h3>3. Misleading Advertisements</h3>
+                <p>False product claims, deceptive promotions, or bait advertising.</p>
+            </a>
+            <a class="card" href="/questionnaire?category=other_obligations">
+                <h3>4. Other Consumer Obligations</h3>
+                <p>Missing price displays, refused receipts, or hidden return policies.</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
